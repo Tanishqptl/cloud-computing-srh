@@ -6,12 +6,12 @@
 ```http
 HTTP/2 202 
 content-type: application/json
-x-cloud-trace-context: d69df735c4e64f8b6ac8c227cab238f8;o=1
-date: Fri, 04 Dec 2026 17:01:49 GMT
+x-cloud-trace-context: 2b03ad9ae061801ba26cfebbc6896c7a;o=1
+date: Fri, 04 Dec 2026 17:02:48 GMT
 server: Google Frontend
 content-length: 35
 
-{"message_id":"22710773180176516"}
+{"message_id":"22710796523734566"}
 ```
 
 ## Step 6 Duplicates Query Output
@@ -19,7 +19,7 @@ content-length: 35
 +----------+--------------------+-----------------+
 | messages | pubsub_message_ids | distinct_events |
 +----------+--------------------+-----------------+
-|      607 |                607 |             569 |
+|      608 |                608 |             569 |
 +----------+--------------------+-----------------+
 ```
 
