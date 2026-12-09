@@ -10,3 +10,9 @@
 
 ## Launch Customer Fit
 - Good for auditable history, time travel, and batch/ML; less ideal for ultra-low latency or minimal overhead.
+
+## Stretch & Teardown
+- Dashboard: Queried gold_carrier_reliability in SQL Editor and added results to a dashboard.
+- Booking-time model: Added features known at booking time to the shipment query and logged a comparison run in MLflow.
+- Partitioning: Partitioned silver by DATE(event_time) so single-day queries prune other date partitions and scan less data.
+- Teardown: Verified no active Dataflow jobs, Dataproc clusters, or Compute instances are running on GCP.
