@@ -9,3 +9,6 @@
 
 ## Choice for Launch Customer
 Keep **Kappa (or a lightweight BigQuery scheduled query over live events)** for a small launch team because maintaining a single Beam pipeline avoids dual-code drift, while using GCS raw archive only as cold backup until data volume justifies Spark batch.
+
+## Comparison Findings (`compare.sql`)
+Reviewed `freight.carrier_reliability_batch` against the replay-backed table using `compare.sql`. Any count or share differences reflect how streaming ingestion/deduplication and replay timing behave compared to batch over the archive, while both use the same `reliability.sql` logic.
