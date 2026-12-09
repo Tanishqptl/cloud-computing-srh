@@ -12,3 +12,8 @@ Keep **Kappa (or a lightweight BigQuery scheduled query over live events)** for 
 
 ## Comparison Findings (`compare.sql`)
 Reviewed `freight.carrier_reliability_batch` against the replay-backed table using `compare.sql`. Any count or share differences reflect how streaming ingestion/deduplication and replay timing behave compared to batch over the archive, while both use the same `reliability.sql` logic.
+
+## Stretch Notes
+- **The Spark UI:** Provisioning Dataproc with `--enable-component-gateway` and opening **Web interfaces -> Spark History Server** exposes stage timelines and task metrics so you can pinpoint the shuffle stage where data is repartitioned across executors.
+- **Read less:** Partitioning the GCS raw archive by date (e.g., `dt=YYYY-MM-DD/` prefixes) lets a single-day batch job read only that day's files instead of scanning the entire archive.
+- **Fix it:** Any `NULL` vs. populated difference in `compare.sql` comes from ingestion/input completeness or replay/dedup state between the batch and stream paths—fixing the upstream input/path and re-running the build + `compare.sql` brings them into alignment.
