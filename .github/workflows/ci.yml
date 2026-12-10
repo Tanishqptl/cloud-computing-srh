@@ -55,3 +55,55 @@ jobs:
       - name: Pipeline tests (session 7)
         working-directory: sessions/07-dataflow/starter/pipeline
         run: python -m pytest tests -q
+
+terraform-plan:
+runs-on: ubuntu-latest
+permissions:
+  contents: read
+  id-token: write
+
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v5
+
+  - name: Authenticate to Google Cloud
+    uses: google-github-actions/auth@v2
+    with:
+      workload_identity_provider: projects/219464956399/locations/global/workloadIdentityPools/github-pool/providers/github-oidc
+      service_account: github-tf-plan@tanisha-516616.iam.gserviceaccount.com
+
+  - name: Set up Terraform
+    uses: hashicorp/setup-terraform@v3
+
+  - name: Terraform Init, Validate, and Plan
+    working-directory: sessions/10-production-readiness-and-project-lab/starter
+    run: |
+      terraform init
+      terraform validate
+      terraform plan
+
+terraform-plan:
+runs-on: ubuntu-latest
+permissions:
+  contents: read
+  id-token: write
+
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v5
+
+  - name: Authenticate to Google Cloud
+    uses: google-github-actions/auth@v2
+    with:
+      workload_identity_provider: projects/219464956399/locations/global/workloadIdentityPools/github-pool/providers/github-oidc
+      service_account: github-tf-plan@tanisha-516616.iam.gserviceaccount.com
+
+  - name: Set up Terraform
+    uses: hashicorp/setup-terraform@v3
+
+  - name: Terraform Init, Validate, and Plan
+    working-directory: sessions/10-production-readiness-and-project-lab/starter
+    run: |
+      terraform init
+      terraform validate
+      terraform plan

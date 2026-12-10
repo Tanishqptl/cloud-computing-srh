@@ -1,3 +1,10 @@
+terraform {
+  backend "gcs" {
+    bucket = "tanisha-516616-tfstate"
+    prefix = "workshop-10"
+  }
+}
+
 locals {
   labels = {
     course  = "cloud-computing-srh"
