@@ -21,48 +21,30 @@ KNOWN_EVENT_TYPES = set(OCEAN) | set(AIR) | {"DELAYED"}
 
 
 def parse_event(raw):
-    """Turn one raw message into an event dict, or None if it's unusable.
-
-    `raw` is bytes or str: one JSON object, as the generator sends it.
-
-    TODO 1: return None, instead of raising, when
-      - the message isn't valid JSON, or isn't a JSON object
-      - any field in REQUIRED is missing or empty
-      - the event_type isn't in KNOWN_EVENT_TYPES
-    Otherwise return the dict.
-
-    A pipeline that raises on one bad message retries it for ever and stops
-    making progress, so bad messages are dropped here instead.
-    """
+    """Turn one raw message into an event dict, or None if it's unusable."""
     if isinstance(raw, bytes):
         raw = raw.decode("utf-8", errors="replace")
-    return json.loads(raw)
-
+    try:
+        event = json.loads(raw)
+    except Exception:
+        return None
+    if not isinstance(event, dict):
+        return None
+    for field in REQUIRED:
+        val = event.get(field)
+        if val is None or (isinstance(val, str) and val.strip() == ""):
+            return None
+    if event.get("event_type") not in KNOWN_EVENT_TYPES:
+        return None
+    return event
 
 def event_timestamp(event):
-    """The time the event happened, as Unix seconds (a float).
-
-    TODO 2: return the event's own `event_time`, converted to Unix seconds.
-    Hint: datetime.fromisoformat() reads the generator's timestamps, and a
-    datetime has a .timestamp() method.
-
-    Beam windows by whatever this returns. Returning the time now would window
-    by processing time: when the event reached you, not when the ship left.
-    """
-    return datetime.now().timestamp()
-
+    """The time the event happened, as Unix seconds (a float)."""
+    return datetime.fromisoformat(event["event_time"]).timestamp()
 
 def dedupe_key(event):
-    """The key two copies of the same event share.
-
-    TODO 3: return the value that is the same for a duplicate and its
-    original, and different for any two real events.
-
-    The generator resends some events, like a carrier retrying a delivery.
-    The pipeline keeps the first event it sees for each key and drops the rest.
-    """
-    return event["shipment_id"]
-
+    """Unique key per event so retries/duplicates share a key."""
+    return event["event_id"]
 
 def to_live_row(event):
     """One row of the live_events table."""
